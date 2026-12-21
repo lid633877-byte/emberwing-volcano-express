@@ -6,24 +6,24 @@ export const AIRCRAFT = [
   {
     id: 'sparrow', name: 'SPARROW', role: 'Mail biplane', price: 0,
     speed: 1.0, climb: 1.0, turn: 1.15, hull: 100, fuel: 100, cargo: 3,
-    paint: '#e63b2e', trim: '#ffd23f', blurb: 'Slow, honest, turns on a coin. The island postman.',
+    paint: '#e63b2e', trim: '#ffd23f', blurb: 'Slow, honest, turns on a coin.',
   },
   {
     id: 'kestrel', name: 'KESTREL', role: 'Cargo monoplane', price: 900,
     speed: 1.25, climb: 1.1, turn: 0.95, hull: 130, fuel: 125, cargo: 5,
-    paint: '#1f7a8c', trim: '#f4f1de', blurb: 'Bigger belly, bigger tank. Built for the ash runs.',
+    paint: '#1f7a8c', trim: '#f4f1de', blurb: 'Bigger belly, bigger tank.',
   },
   {
     id: 'phoenix', name: 'PHOENIX', role: 'Thermal jet', price: 2400,
     speed: 1.55, climb: 1.45, turn: 0.85, hull: 110, fuel: 150, cargo: 4,
-    paint: '#f2f2f2', trim: '#ff6b1a', blurb: 'Rides lava thermals like a lift. Fast and thirsty.',
+    paint: '#f2f2f2', trim: '#ff6b1a', blurb: 'Rides thermals like a lift.',
   },
 ];
 
 export const REGIONS = [
-  { id: 'caldera', name: 'CALDERA RIM', sky: ['#2b1055', '#7597de'], sun: '#ffd23f', ground: '#5a3d4d', lava: '#ff6b1a' },
-  { id: 'ashfall', name: 'ASHFALL COAST', sky: ['#1a0b12', '#8c2f39'], sun: '#ffb703', ground: '#4d2c33', lava: '#ff4800' },
-  { id: 'obsidian', name: 'OBSIDIAN CANYON', sky: ['#0d1b2a', '#415a77'], sun: '#ffe8d6', ground: '#2c3e57', lava: '#ff8500' },
+  { id: 'caldera', name: 'CALDERA RIM', sky: ['#1d5a7a', '#a8d3dd'], sun: '#ffd23f', ground: '#7a9a4e', lava: '#ff6b1a' },
+  { id: 'ashfall', name: 'ASHFALL COAST', sky: ['#4a2b52', '#e08a5a'], sun: '#ffb703', ground: '#8a6a4a', lava: '#ff4800' },
+  { id: 'obsidian', name: 'OBSIDIAN CANYON', sky: ['#12365c', '#6fa3c4'], sun: '#ffe8d6', ground: '#4a6a72', lava: '#ff8500' },
 ];
 
 // kind: rings | cargo | thermal | landing | mixed — objective mix per mission.
@@ -44,7 +44,7 @@ export const MISSIONS = [
 
 export const UPGRADES = [
   { id: 'engine',  name: 'ENGINE',  icon: '⚙', levels: ['Stock pistons', 'Turbocharger', 'Phoenix turbine'], costs: [300, 800], effect: '+12% speed / climb' },
-  { id: 'wings',   name: 'WINGS',   icon: '🪽', levels: ['Canvas wings', 'Slotted flaps', 'Thermal foils'], costs: [250, 700], effect: '+15% turn / lift' },
+  { id: 'wings',   name: 'WINGS',   icon: '\u2726', levels: ['Canvas wings', 'Slotted flaps', 'Thermal foils'], costs: [250, 700], effect: '+15% turn / lift' },
   { id: 'tank',    name: 'TANK',    icon: '⛽', levels: ['Belly tank', 'Wing tanks', 'Ferry tank'], costs: [200, 600], effect: '+30 fuel' },
 ];
 
@@ -68,6 +68,7 @@ export const CONTROLS = [
   ['↑ ↓ / W S', 'Climb / dive'],
   ['SHIFT / CTRL', 'Throttle up / down'],
   ['SPACE', 'Drop cargo crate'],
+  ['F', 'Flaps (slow flight / landing)'],
   ['P', 'Pause'],
   ['M', 'Mute'],
   ['ENTER', 'Confirm / next'],

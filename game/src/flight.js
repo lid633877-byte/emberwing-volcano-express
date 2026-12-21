@@ -18,6 +18,7 @@ export function newSortie(mission, aircraft, upgrades) {
     ringsHit: 0, dropsHit: 0, thermalsRidden: 0, bullseyes: 0,
     thermalGain: 0, inThermal: false, lowWarned: false,
     landingGrade: '', shake: 0,
+    wind: 0, flaps: false, bursts: [],
   };
 }
 
@@ -31,21 +32,26 @@ export function stepFlight(s, input, dt, upgrades) {
   // Throttle and speed: drag pulls speed toward the throttle setting,
   // climbing bleeds speed, diving gains it. Below 52 kt she stalls.
   s.throttle = clamp(s.throttle + input.throttle * dt * 0.55, 0, 1);
-  const targetSpeed = (38 + s.throttle * 128) * ac.speed * engineBoost;
+  // Flaps: extra lift and drag for slow flight and short landings.
+  const flapDrag = s.flaps ? 0.8 : 1;
+  const targetSpeed = (38 + s.throttle * 128) * ac.speed * engineBoost * flapDrag;
   s.speed += (targetSpeed - s.speed) * Math.min(1, dt * 0.7);
   s.speed -= s.pitch * dt * 26;
-  const stalled = s.speed < 52;
+  const stalled = s.speed < (s.flaps ? 42 : 52);
+  // Crosswind gusts off the caldera push the plane sideways; crab into it.
+  s.wind = Math.sin(s.time * 0.14 + s.mission.n * 1.7) * (5 + s.mission.region * 5)
+    + Math.sin(s.time * 0.53) * 3;
 
   // Bank rolls into lateral movement and heading change.
   const bankTarget = input.bank * 0.85;
   s.bank += (bankTarget - s.bank) * Math.min(1, dt * 5);
-  s.x = clamp(s.x + s.bank * dt * 0.85 * ac.turn * wingBoost, -1.05, 1.05);
+  s.x = clamp(s.x + (s.bank * 0.85 * ac.turn * wingBoost + s.wind * 0.0045) * dt, -1.05, 1.05);
   s.heading = (s.heading + s.bank * dt * 22 + 360) % 360;
 
   // Pitch and vertical speed, plus thermal lift over the lava river.
   const pitchTarget = stalled ? -0.55 : input.pitch * 0.7;
   s.pitch += (pitchTarget - s.pitch) * Math.min(1, dt * 4);
-  let lift = s.pitch * 300 * ac.climb * engineBoost * (s.speed / 110);
+  let lift = s.pitch * 300 * ac.climb * engineBoost * (s.speed / 110) + (s.flaps ? 52 : 0);
   const thermal = currentThermal(s);
   s.inThermal = Boolean(thermal);
   if (thermal) {
@@ -82,6 +88,7 @@ export function stepFlight(s, input, dt, upgrades) {
 
   if (s.messageTimer > 0) s.messageTimer -= dt;
   s.popups = s.popups.filter(p => (p.life -= dt) > 0);
+  s.bursts = s.bursts.filter(b => (b.life -= dt) > 0);
   s.shake = Math.max(0, s.shake - dt * 2.2);
   if (s.trace.length === 0 || s.z - s.trace[s.trace.length - 1].z > 60) {
     s.trace.push({ x: s.x, z: s.z, alt: s.alt });
@@ -104,6 +111,7 @@ function addScore(s, points, label, events, type) {
   const total = Math.round(points * (1 + (s.combo - 1) * 0.25));
   s.score += total;
   s.popups.push({ text: label.replace(/\+\d+/, '+' + total), life: 1.6, combo: s.combo });
+  s.bursts.push({ x: s.x, z: s.z + 120, alt: s.alt, life: 0.9, combo: s.combo });
   events.push({ type, combo: s.combo, points: total });
 }
 

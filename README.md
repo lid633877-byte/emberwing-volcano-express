@@ -8,7 +8,8 @@
 
 - **12 missions** across 3 regions: Caldera Rim, Ashfall Coast, Obsidian Canyon
 - **3 aircraft**: Sparrow mail biplane, Kestrel cargo monoplane, Phoenix thermal jet
-- **Systems**: throttle/bank/climb flight model with stall, combo scoring, fuel burn, hull damage, cargo physics, landing evaluator, flight-recorder debrief
+- **Systems**: throttle/bank/climb flight model with stall, crosswind gusts to crab against, flaps (F) for slow flight and short landings, combo scoring, fuel burn, hull damage, parachute cargo physics, landing evaluator, flight-recorder debrief
+- **Island**: patchwork fields, pine forest, lit village, lava river and thermals, faceted erupting volcano, home strip with approach lights, hangars, tower and windsock; artificial-horizon instrument, wind/flap readout
 - **Hangar**: 9 upgrade levels (engine / wings / tank), **12 achievements**, persistent save
 - **Art & sound**: all drawn and synthesized in code — canvas pseudo-3D, procedural WebAudio, no assets, no network
 
@@ -19,7 +20,7 @@ node serve.ts
 # open http://localhost:8080
 ```
 
-Controls: arrows/WASD bank and climb · SHIFT/CTRL throttle · SPACE drop cargo · P pause · M mute. Touch steering and double-tap drop work too.
+Controls: arrows/WASD bank and climb · SHIFT/CTRL throttle · SPACE drop cargo · F flaps · P pause · M mute. Touch steering and double-tap drop work too.
 
 ---
 

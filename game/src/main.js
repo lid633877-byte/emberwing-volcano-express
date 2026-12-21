@@ -67,7 +67,7 @@ function unlockAchievement(id) {
   if (save.achievements.includes(id)) return;
   save.achievements.push(id);
   persist();
-  toast = '🏆 ACHIEVEMENT UNLOCKED';
+  toast = 'ACHIEVEMENT UNLOCKED';
   toastTimer = 2.6;
   audio.achievementFanfare();
 }
@@ -121,9 +121,10 @@ window.addEventListener('keydown', (ev) => {
   audio.ensureAudio();
   const k = ev.key.toLowerCase();
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) ev.preventDefault();
-  if (k === 'm') { audio.setMuted(!audio.isMuted()); toast = audio.isMuted() ? '🔇 MUTED' : '🔊 SOUND ON'; toastTimer = 1.6; }
+  if (k === 'm') { audio.setMuted(!audio.isMuted()); toast = audio.isMuted() ? 'MUTED' : 'SOUND ON'; toastTimer = 1.6; }
   if (screen === 'flying') {
     if (k === ' ') { if (dropCrate(sortie)) audio.dropWhistle(); }
+    if (k === 'f') { sortie.flaps = !sortie.flaps; toast = sortie.flaps ? 'FLAPS DOWN' : 'FLAPS UP'; toastTimer = 1.2; }
     if (k === 'p' || k === 'escape') screen = 'paused';
   } else if (screen === 'paused' && (k === 'p' || k === 'escape' || k === 'enter')) {
     screen = 'flying';
@@ -224,10 +225,11 @@ function setupShot(mode) {
   const ring = rings[Math.min(2, rings.length - 1)];
   const pad = sortie.course.objectives.find(o => o.kind === 'drop');
   if (mode === 'cover' && ring) {
-    sortie.z = ring.z - 520;
-    sortie.x = ring.x - 0.18;
-    sortie.alt = ring.alt + 40;
-    sortie.bank = 0.42;
+    sortie.z = ring.z - 720;
+    sortie.x = ring.x - 0.1;
+    sortie.alt = ring.alt + 16;
+    sortie.bank = 0.34;
+    sortie.wind = 9;
     sortie.speed = 138;
     sortie.throttle = 0.82;
     sortie.score = 2450;
@@ -235,28 +237,31 @@ function setupShot(mode) {
     sortie.popups.push({ text: 'RING +325', life: 1.5, combo: 6 });
     sortie.cargo = 3;
   } else if (mode === 'cargo' && pad) {
-    sortie.z = pad.z - 430;
-    sortie.x = pad.x;
-    sortie.alt = 560;
-    sortie.bank = -0.2;
+    sortie.z = pad.z - 680;
+    sortie.x = pad.x - 0.06;
+    sortie.alt = 600;
+    sortie.bank = -0.18;
+    sortie.wind = -7;
     sortie.speed = 104;
     sortie.throttle = 0.55;
     sortie.score = 1680;
     sortie.combo = 4;
     sortie.cargo = 2;
-    sortie.crates.push({ x: pad.x, z: pad.z - 130, alt: 300, vz: 120, vy: -60, landed: false });
+    sortie.crates.push({ x: pad.x, z: pad.z - 240, alt: 330, vz: 120, vy: -60, landed: false });
     sortie.popups.push({ text: 'DELIVERED +250', life: 1.5, combo: 4 });
   } else if (mode === 'landing') {
-    sortie.z = sortie.course.strip.z - 430;
-    sortie.x = 0.04;
-    sortie.alt = 175;
-    sortie.bank = 0.1;
-    sortie.speed = 88;
-    sortie.throttle = 0.34;
+    sortie.z = sortie.course.strip.z - 400;
+    sortie.x = 0.03;
+    sortie.alt = 138;
+    sortie.bank = 0.08;
+    sortie.speed = 84;
+    sortie.throttle = 0.36;
     sortie.score = 3120;
     sortie.combo = 8;
     sortie.cargo = 0;
-    sortie.popups.push({ text: 'THERMAL +150', life: 1.5, combo: 8 });
+    sortie.flaps = true;
+    sortie.wind = 6;
+    sortie.popups.push({ text: 'FINAL APPROACH', life: 1.5, combo: 8 });
   }
   // Mark earlier objectives done so banner and counter tell one story.
   const focusZ = mode === 'cargo' && pad ? pad.z : mode === 'cover' && ring ? ring.z : sortie.z;
@@ -311,7 +316,7 @@ function frame(now) {
 
   buttons = [];
   if (screen !== 'flying' && screen !== 'paused') {
-    ctx.fillStyle = 'rgba(12,5,10,0.55)';
+    ctx.fillStyle = 'rgba(10,16,24,0.78)';
     ctx.fillRect(0, 0, W, H);
   }
   if (screen === 'flying' || screen === 'paused') drawHud(ctx, W, H, sortie, t);
